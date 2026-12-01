@@ -59,6 +59,8 @@ describe('KardexPage', () => {
 
     expect(await screen.findByText('COM-0001')).toBeInTheDocument();
     expect(screen.getByText('VEN-0001')).toBeInTheDocument();
+    expect(screen.getByText('+10')).toBeInTheDocument();
+    expect(screen.getByText('-2')).toBeInTheDocument();
 
     const selects = screen.getAllByRole('combobox');
     fireEvent.change(selects[0], { target: { value: 'p1' } });

@@ -5,9 +5,12 @@ import { ErrorBanner } from '../components/ErrorBanner';
 import type { TipoMovimiento } from '../types/api';
 import { formatCost, formatDateTime, formatQty } from '../utils/format';
 
+function esEntrada(tipo: TipoMovimiento) {
+  return tipo === 'EntradaCompra' || tipo === 'EntradaAnulacionVenta';
+}
+
 function tipoBadge(tipo: TipoMovimiento) {
-  if (tipo === 'EntradaCompra' || tipo === 'EntradaAnulacionVenta') return 'badge-success';
-  return 'badge-danger';
+  return esEntrada(tipo) ? 'badge-success' : 'badge-danger';
 }
 
 export function KardexPage() {
@@ -107,7 +110,16 @@ export function KardexPage() {
                     <td>
                       {m.documentoTipo} <strong>{m.documentoNumero}</strong>
                     </td>
-                    <td className="num">{formatQty(m.cantidad)}</td>
+                    <td
+                      className="num"
+                      style={{
+                        color: esEntrada(m.tipoMovimiento) ? 'var(--success)' : 'var(--danger)',
+                        fontWeight: 600,
+                      }}
+                    >
+                      {esEntrada(m.tipoMovimiento) ? '+' : '-'}
+                      {formatQty(m.cantidad)}
+                    </td>
                     <td className="num">{formatCost(m.costoUnitario)}</td>
                     <td className="num">{formatQty(m.saldoAnterior)}</td>
                     <td className="num"><strong>{formatQty(m.saldoResultante)}</strong></td>
